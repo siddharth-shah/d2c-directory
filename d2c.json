@@ -1,0 +1,347 @@
+{
+  "tables": {
+    "categories": {
+      "description": "Master list of all categories and subcategories",
+      "fields": {
+        "category": {
+          "type": "single_line_text",
+          "description": "Top level category e.g. Apparel, Footwear"
+        },
+        "subcategory": {
+          "type": "single_line_text",
+          "description": "Second level e.g. Streetwear, Sneakers"
+        }
+      },
+      "sample_records": [
+        { "category": "Apparel", "subcategory": "Streetwear" },
+        { "category": "Apparel", "subcategory": "Gym & activewear" },
+        { "category": "Apparel", "subcategory": "Casual / loungewear" },
+        { "category": "Apparel", "subcategory": "Formal / smart casual" },
+        { "category": "Apparel", "subcategory": "Ethnic / fusion" },
+        { "category": "Footwear", "subcategory": "Sneakers" },
+        { "category": "Footwear", "subcategory": "Sustainable / eco footwear" },
+        { "category": "Footwear", "subcategory": "Casual / slip-ons" },
+        { "category": "Footwear", "subcategory": "Performance / sports" },
+        { "category": "Accessories", "subcategory": "Jewellery" },
+        { "category": "Accessories", "subcategory": "Caps & headwear" },
+        { "category": "Accessories", "subcategory": "Bags & wallets" },
+        { "category": "Accessories", "subcategory": "Watches & bands" },
+        { "category": "Accessories", "subcategory": "Belts & straps" },
+        { "category": "Supplements & nutrition", "subcategory": "Whey / protein" },
+        { "category": "Supplements & nutrition", "subcategory": "Pre-workout" },
+        { "category": "Supplements & nutrition", "subcategory": "Vitamins & micronutrients" },
+        { "category": "Supplements & nutrition", "subcategory": "Healthy snacks & foods" },
+        { "category": "Supplements & nutrition", "subcategory": "Beverages" },
+        { "category": "Skincare & grooming", "subcategory": "Skincare (face)" },
+        { "category": "Skincare & grooming", "subcategory": "Haircare" },
+        { "category": "Skincare & grooming", "subcategory": "Men's grooming" },
+        { "category": "Skincare & grooming", "subcategory": "Body care" },
+        { "category": "Lifestyle & home", "subcategory": "Home décor" },
+        { "category": "Lifestyle & home", "subcategory": "Stationery" },
+        { "category": "Lifestyle & home", "subcategory": "Candles & fragrance" },
+        { "category": "Lifestyle & home", "subcategory": "Pet products" }
+      ]
+    },
+
+    "sources": {
+      "description": "Every piece of evidence used to justify any rating or claim on a brand. Nothing gets rated without a source row.",
+      "fields": {
+        "url": {
+          "type": "url",
+          "description": "Direct link to the source"
+        },
+        "source_type": {
+          "type": "single_select",
+          "options": ["Reddit", "App Store", "Instagram comment", "Article", "Facebook review", "Direct purchase", "YouTube", "Twitter/X", "Scamadviser", "Brand website"]
+        },
+        "quote_or_evidence": {
+          "type": "long_text",
+          "description": "The specific text, screenshot description, or observation that justifies the rating. Be exact."
+        },
+        "fields_it_supports": {
+          "type": "multi_select",
+          "description": "Which brand fields does this source justify",
+          "options": [
+            "Build Quality",
+            "Known Issues",
+            "Product Accuracy",
+            "Support Quality",
+            "Shipping Speed",
+            "Return Policy",
+            "Warranty",
+            "Quality Consistency",
+            "Google Coverage",
+            "Reddit Presence",
+            "Scale Tier",
+            "Overall Verdict",
+            "Top Praise",
+            "Top Complaints",
+            "Price Range",
+            "Manufacturing Claim",
+            "Primary Material",
+            "Third Party Certs",
+            "Domain Age"
+          ]
+        },
+        "date_found": {
+          "type": "date"
+        },
+        "brand": {
+          "type": "linked_record",
+          "linked_table": "brands"
+        }
+      },
+      "sample_record": {
+        "url": "https://apps.apple.com/in/app/fuaark/id6702022273",
+        "source_type": "App Store",
+        "quote_or_evidence": "Reviewer says quality of T-shirt received online is noticeably worse compared to Fuaark T-shirt purchased at IHFF Expo. Also mentions poor customer support when complaint was raised.",
+        "fields_it_supports": ["Build Quality", "Quality Consistency", "Support Quality", "Known Issues"],
+        "date_found": "2026-05-19",
+        "brand": "Fuaark"
+      }
+    },
+
+    "brands": {
+      "description": "Master brand database. Every rated field must have at least one linked source row before Evidence Complete is checked.",
+      "fields": {
+
+        "identity": {
+          "brand_name": { "type": "single_line_text", "primary": true },
+          "website": { "type": "url" },
+          "instagram_handle": { "type": "single_line_text" },
+          "categories": {
+            "type": "linked_record",
+            "linked_table": "categories",
+            "allows_multiple": true
+          },
+          "city_origin": { "type": "single_line_text" },
+          "founded_approx": { "type": "number", "description": "Year" },
+          "instagram_followers": { "type": "number" },
+          "scale_tier": {
+            "type": "single_select",
+            "options": ["Emerging", "Established", "Scale"]
+          }
+        },
+
+        "product_signal": {
+          "price_range": {
+            "type": "single_select",
+            "options": ["Budget", "Mid", "Premium"]
+          },
+          "manufacturing_claim": {
+            "type": "single_select",
+            "options": ["Made in India", "Imported", "Unclear"]
+          },
+          "primary_material": {
+            "type": "single_line_text",
+            "description": "e.g. 240GSM 100% cotton, 316L stainless steel"
+          },
+          "product_accuracy": {
+            "type": "single_select",
+            "description": "Do photos and ads match reality",
+            "options": ["Accurate", "Mostly", "Off", "Unknown"]
+          }
+        },
+
+        "quality": {
+          "build_quality": {
+            "type": "rating",
+            "max": 5,
+            "description": "Must have source linked before filling"
+          },
+          "known_issues": {
+            "type": "long_text",
+            "description": "Specific documented problems e.g. tarnish after 3 weeks, print cracks after 5 washes"
+          },
+          "quality_consistency": {
+            "type": "single_select",
+            "options": ["Consistent", "Inconsistent", "Unknown"]
+          }
+        },
+
+        "post_purchase": {
+          "return_policy": {
+            "type": "single_select",
+            "options": ["Clear", "Restrictive", "None", "Unknown"]
+          },
+          "warranty": {
+            "type": "single_select",
+            "options": ["Yes", "Limited", "No", "Unknown"]
+          },
+          "shipping_speed": {
+            "type": "single_select",
+            "options": ["Fast", "Average", "Slow", "Unknown"]
+          },
+          "support_quality": {
+            "type": "single_select",
+            "options": ["Good", "Poor", "Unknown"]
+          }
+        },
+
+        "trust_signals": {
+          "active_ads": {
+            "type": "checkbox",
+            "description": "Currently running Instagram/Facebook ads"
+          },
+          "google_coverage": {
+            "type": "single_select",
+            "options": ["None", "Sparse", "Decent"]
+          },
+          "reddit_presence": {
+            "type": "single_select",
+            "options": ["None", "Some threads", "Active"]
+          },
+          "third_party_certs": {
+            "type": "single_line_text",
+            "description": "FSSAI, Labdoor, Informed Choice etc."
+          },
+          "domain_age": {
+            "type": "single_line_text",
+            "description": "e.g. 2 years — check scamadviser.com"
+          }
+        },
+
+        "sentiment": {
+          "top_praise": {
+            "type": "long_text",
+            "description": "2-3 recurring positive themes from sources"
+          },
+          "top_complaints": {
+            "type": "long_text",
+            "description": "2-3 recurring negative themes from sources"
+          },
+          "overall_verdict": {
+            "type": "single_select",
+            "options": ["Buy", "Buy with caveats", "Avoid", "Insufficient data"]
+          },
+          "verdict_reasoning": {
+            "type": "long_text",
+            "description": "1-2 lines explaining the verdict"
+          }
+        },
+
+        "db_metadata": {
+          "sources": {
+            "type": "linked_record",
+            "linked_table": "sources",
+            "allows_multiple": true
+          },
+          "evidence_complete": {
+            "type": "checkbox",
+            "description": "Check ONLY when every rated field has at least one linked source. This is the publish gate."
+          },
+          "research_status": {
+            "type": "single_select",
+            "options": ["Not started", "In progress", "Done"]
+          },
+          "researched_by": { "type": "single_line_text" },
+          "date_added": { "type": "date" },
+          "last_updated": { "type": "date" }
+        }
+      },
+
+      "sample_records": [
+        {
+          "brand_name": "Fuaark",
+          "website": "fuaark.com",
+          "instagram_handle": "@fuaark.in",
+          "categories": ["Apparel > Gym & activewear"],
+          "city_origin": "Surat",
+          "founded_approx": 2017,
+          "scale_tier": "Established",
+          "active_ads": true,
+          "price_range": "Mid",
+          "manufacturing_claim": "Made in India",
+          "primary_material": "Sweat-wicking fabric sourced from Nike suppliers",
+          "product_accuracy": "Mostly",
+          "build_quality": 4,
+          "known_issues": "Quality drop between online orders and expo/physical purchases. Delivery delays with support blaming courier.",
+          "quality_consistency": "Inconsistent",
+          "return_policy": "Clear",
+          "warranty": "Unknown",
+          "shipping_speed": "Average",
+          "support_quality": "Poor",
+          "google_coverage": "Decent",
+          "reddit_presence": "Some threads",
+          "top_praise": "Fabric quality, tapered fit, value for money, honest gym-focused design",
+          "top_complaints": "Online quality worse than expo, delivery delays, poor post-purchase support",
+          "overall_verdict": "Buy with caveats",
+          "verdict_reasoning": "Solid established brand but online quality inconsistency is a documented pattern. Buy for gym apparel, manage expectations on support.",
+          "evidence_complete": false,
+          "research_status": "In progress",
+          "researched_by": "Sid"
+        },
+        {
+          "brand_name": "Miso by Sonia",
+          "website": "misobysonia.com",
+          "instagram_handle": "@misobysonia",
+          "categories": ["Accessories > Jewellery"],
+          "scale_tier": "Emerging",
+          "active_ads": true,
+          "price_range": "Budget",
+          "manufacturing_claim": "Made in India",
+          "primary_material": "316L stainless steel",
+          "product_accuracy": "Accurate",
+          "build_quality": 3,
+          "known_issues": "Tarnish with daily skin contact despite waterproof claims. Beads lose shine faster than chains.",
+          "quality_consistency": "Inconsistent",
+          "return_policy": "Restrictive",
+          "warranty": "Yes",
+          "shipping_speed": "Fast",
+          "support_quality": "Good",
+          "google_coverage": "Sparse",
+          "reddit_presence": "None",
+          "top_praise": "Accurate product photos, value for money, fast delivery",
+          "top_complaints": "Tarnish over time, waterproof claim overstated, basic packaging",
+          "overall_verdict": "Buy with caveats",
+          "verdict_reasoning": "Legit brand, good value at price point but anti-tarnish claim is overstated. Fine for occasional wear, not daily.",
+          "evidence_complete": true,
+          "research_status": "Done",
+          "researched_by": "Sid"
+        },
+        {
+          "brand_name": "PRDGY",
+          "website": "prdgy.in",
+          "instagram_handle": "@prdgy.in",
+          "categories": ["Apparel > Streetwear"],
+          "scale_tier": "Emerging",
+          "active_ads": true,
+          "price_range": "Mid",
+          "manufacturing_claim": "Made in India",
+          "primary_material": "240GSM 100% cotton, DTF sticker printing",
+          "product_accuracy": "Accurate",
+          "build_quality": null,
+          "known_issues": "DTF print longevity unverified — known to crack/peel after heavy washing vs screen print",
+          "quality_consistency": "Unknown",
+          "return_policy": "Unknown",
+          "warranty": "Unknown",
+          "shipping_speed": "Unknown",
+          "support_quality": "Unknown",
+          "google_coverage": "None",
+          "reddit_presence": "None",
+          "top_praise": "Distinctive design language, transparent about materials and print method",
+          "top_complaints": "No independent reviews exist to verify quality claims",
+          "overall_verdict": "Insufficient data",
+          "verdict_reasoning": "Legit brand with strong identity but zero third party coverage. Needs direct purchase to verify.",
+          "evidence_complete": false,
+          "research_status": "In progress",
+          "researched_by": "Sid"
+        },
+        { "brand_name": "Bonkers", "instagram_handle": "@bonkers.corner", "categories": ["Supplements & nutrition > Healthy snacks & foods"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Ahnkaar", "instagram_handle": "@ahnkaar", "categories": ["Apparel > Streetwear"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Andamen", "instagram_handle": "@andamen", "categories": ["Apparel > Formal / smart casual", "Apparel > Casual / loungewear"], "scale_tier": "Established", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Neemans", "instagram_handle": "@neemans", "categories": ["Footwear > Sustainable / eco footwear"], "scale_tier": "Established", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Gully Labs", "instagram_handle": "@gullylabs", "categories": ["Apparel > Streetwear"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Comet Shoes", "instagram_handle": "@cometshoes", "categories": ["Footwear > Sneakers", "Footwear > Sustainable / eco footwear"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Chapter2Drip", "instagram_handle": "@chapter2drip", "categories": ["Apparel > Streetwear"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Craft and Glory", "instagram_handle": "@craftandglory", "categories": ["Accessories > Bags & wallets"], "scale_tier": "Emerging", "active_ads": true, "primary_material": "Leather", "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Urban Monkey", "instagram_handle": "@urbanmonkey", "categories": ["Accessories > Caps & headwear", "Apparel > Streetwear"], "scale_tier": "Established", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Flaming Koala", "instagram_handle": "@flamingkoala", "categories": ["Apparel > Casual / loungewear"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Offduty India", "instagram_handle": "@offduty.india", "categories": ["Apparel > Casual / loungewear"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Silah India", "instagram_handle": "@silahindia", "categories": ["Apparel > Ethnic / fusion"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "Moqono", "instagram_handle": "@moqono", "categories": ["Accessories > Jewellery"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" },
+        { "brand_name": "OJE Living", "instagram_handle": "@ojeliving", "categories": ["Lifestyle & home > Home décor"], "scale_tier": "Emerging", "active_ads": true, "evidence_complete": false, "research_status": "Not started" }
+      ]
+    }
+  }
+}
